@@ -14,26 +14,34 @@ def read_data(filename):
         list: le contenu du fichier (1 list par ligne)
     """
     l = []
+    with open(filename, mode="r", encoding="utf8") as f:  # ouvre le fichier en lecture
+        for line in f:  # parcours chaque ligne du fichier
+            s = line.strip()  # supprime les espaces et le \n de fin
+            if not s:  # si la ligne est vide
+                continue  # on passe à la suivante
+            parts = s.split(",")  # coupe la ligne en morceaux séparés par des virgules
+            row = [int(p) for p in parts]  # convertit chaque morceau en entier
+            l.append(row)  # ajoute cette liste d'entiers dans l
     return l
 
 def get_list_k(data, k):
-    l = []
+    l = data[k]
     return l
 
 def get_first(l):
-    return None
+    return l[0]
 
 def get_last(l):
-    return None
+    return l[-1]
 
 def get_max(l):
-    return None
+    return max(l)
 
 def get_min(l):
-    return None
+    return min(l)
 
 def get_sum(l):
-    return None
+    return sum(l)
 
 
 #### Fonction principale
